@@ -1,0 +1,17 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><style>body{font:15px sans-serif;background:#0d0a15;color:#fff;max-width:640px;margin:auto;padding:12px}input,select,button{font:inherit;padding:8px;margin:3px 0;width:100%;box-sizing:border-box}div.c{border:1px solid #444;border-radius:8px;padding:10px;margin:8px 0}a{color:#c57bff}img{max-width:120px}</style></head><body>
+<h2>หลังร้าน</h2><div id="login"><input id="pw" type="password" placeholder="รหัสหลังร้าน"><button onclick="load()">เข้าสู่ระบบ</button></div><div id="main"></div>
+<script>
+let D,pw;const $=i=>document.getElementById(i),x=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function run(fn,ok,...a){google.script.run.withSuccessHandler(ok).withFailureHandler(e=>alert(e.message))[fn](...a)}
+function load(){pw=$('pw').value;run('adminData',d=>{D=d;$('login').hidden=true;draw()},pw)}
+function inp(id,v,l){return `<label>${l}<input id="${id}" value="${x(v)}"></label>`}
+function draw(){
+$('main').innerHTML='<h3>ออเดอร์</h3>'+D.orders.map((o,i)=>`<div class="c"><b>${x(o[0])}</b> ${x(o[1])}<br>${x(o[2])} ${x(o[3])} บาท<br>${x(o[4])} โทร ${x(o[11])}<br>${x(o[5])} ม.${x(o[6])} ต.${x(o[7])} อ.${x(o[8])} จ.${x(o[9])} ${x(o[10])}<br><a href="${x(o[12])}" target="_blank">ดูสลิป</a><select id="s${i}">${['รอตรวจสลิป','ชำระแล้ว','จัดส่งแล้ว','ยกเลิก'].map(s=>`<option ${s===o[13]?'selected':''}>${s}</option>`).join('')}</select>${inp('t'+i,o[14],'เลขพัสดุ')}<button onclick="order(${i})">บันทึก</button></div>`).join('')
++'<h3>สินค้า</h3>'+D.products.concat({name:'',info:'',price:'',img:'',on:true}).map((p,i)=>`<div class="c">${p.id?'':'<b>เพิ่มสินค้าใหม่</b>'}${p.img?`<img src="${x(p.img)}">`:''}${inp('n'+i,p.name,'ชื่อ')}${inp('d'+i,p.info,'รายละเอียด')}${inp('p'+i,p.price,'ราคา')}<label>รูป<input id="f${i}" type="file" accept="image/*"></label><label><select id="o${i}"><option value="1">พร้อมขาย</option><option value="" ${p.on?'':'selected'}>ซ่อน/ขายแล้ว</option></select></label><button onclick="product(${i})">บันทึก</button></div>`).join('')
++`<h3>บัญชีรับเงิน</h3><div class="c">${inp('bank',D.pay.bank,'ธนาคาร')}${inp('acc',D.pay.acc,'เลขบัญชี')}${inp('own',D.pay.owner,'ชื่อบัญชี')}<label>รูป QR พร้อมเพย์<input id="qr" type="file" accept="image/*"></label><button onclick="pay()">บันทึก</button></div>`}
+function done(){alert('บันทึกแล้ว');run('adminData',d=>{D=d;draw()},pw)}
+function shrink(file,max,old,cb){if(!file)return cb(old);const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);let q=.85,u=c.toDataURL('image/jpeg',q);while(u.length>49000&&q>.2)u=c.toDataURL('image/jpeg',q-=.1);u.length>49000?alert('รูปใหญ่เกินไป'):cb(u)};im.src=URL.createObjectURL(file)}
+function order(i){run('setOrder',done,pw,D.orders[i][0],$('s'+i).value,$('t'+i).value)}
+function product(i){const p=D.products[i]||{};shrink($('f'+i).files[0],500,p.img,img=>run('saveProduct',done,pw,{id:p.id,name:$('n'+i).value,info:$('d'+i).value,price:$('p'+i).value,img,on:$('o'+i).value}))}
+function pay(){shrink($('qr').files[0],500,D.pay.qr,qr=>run('savePay',done,pw,{bank:$('bank').value,acc:$('acc').value,owner:$('own').value,qr}))}
+</script></body></html>
