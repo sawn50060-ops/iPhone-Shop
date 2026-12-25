@@ -214,3 +214,26 @@ function saveSettings(k, st) {
     }
   });
 }
+// ----- ตัวเชื่อมสำหรับหน้าร้าน (Index.html) เวอร์ชันเก่า -----
+function shopData() {
+  const s = getShop();
+  return {
+    products: s.products.map(p => ({
+      id: p.id, name: p.name, info: p.info, price: p.price,
+      img: p.images[0] || '', images: p.images, on: p.on
+    })),
+    pay: s.pay,
+    reviews: s.reviews,
+    shop: s.shop
+  };
+}
+
+function order(d) {
+  return placeOrder({
+    id: d.id, a: d.name || d.a, b: d.phone || d.b,
+    h: d.house || d.h || '-', mo: d.moo || d.mo || '-',
+    t: d.tambon || d.t || '-', am: d.amphoe || d.am || '-',
+    pv: d.province || d.pv || '-', z: d.zip || d.z || '10000',
+    slip: d.slip
+  });
+}
