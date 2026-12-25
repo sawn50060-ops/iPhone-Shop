@@ -1,17 +1,192 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><style>body{font:15px sans-serif;background:#0d0a15;color:#fff;max-width:640px;margin:auto;padding:12px}input,select,button{font:inherit;padding:8px;margin:3px 0;width:100%;box-sizing:border-box}div.c{border:1px solid #444;border-radius:8px;padding:10px;margin:8px 0}a{color:#c57bff}img{max-width:120px}</style></head><body>
-<h2>หลังร้าน</h2><div id="login"><input id="pw" type="password" placeholder="รหัสหลังร้าน"><button onclick="load()">เข้าสู่ระบบ</button></div><div id="main"></div>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0b0912;--card:#16121f;--line:#2d2446;--p:#8a16ee;--pl:#c57bff;--m:#a9a1bd;--ok:#06c755;--warn:#ffb020;--bad:#ff4d6d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:14px/1.5 'Sarabun','Noto Sans Thai',system-ui,sans-serif}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;color:#fff;background:#221b33;border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button.p{background:linear-gradient(90deg,#5b0db8,var(--p));border-color:var(--pl)}
+button.dg{border-color:var(--bad);color:#ffb3c0}
+button:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:8px 10px;background:#0d0a15;color:#fff;border:1px solid var(--line);border-radius:8px}
+label{display:grid;gap:4px;color:var(--m);font-size:13px}
+h2{margin:0 0 14px;font-size:20px}
+h3{font-size:16px;margin:18px 0 10px}
+.lock{min-height:100vh;display:grid;place-items:center}
+.lock .box{width:min(340px,90vw);display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-weight:800;font-size:17px}.brand span{color:var(--pl)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button.on{background:var(--p);border-color:var(--pl)}
+main{padding:18px;max-width:1100px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:24px;color:var(--pl)}
+.kpi small,.muted{color:var(--m)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;background:#33284d}
+.pill.w{background:#4a3a10;color:var(--warn)}
+.pill.g{background:#0f3d24;color:var(--ok)}
+.pill.c{background:#4a1520;color:var(--bad)}
+.pill.b{background:#1d3560;color:#9cc4ff}
+.imgs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.im{width:96px}
+.im img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.im .ctl{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.im .ctl button{padding:2px 7px;font-size:12px}
+.toolbar{display:grid;grid-template-columns:200px 1fr;gap:8px;margin-bottom:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2140;border:1px solid var(--pl);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw}
+@media(max-width:700px){.grid2,.toolbar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <div class="box">
+    <h2>หลังร้าน AURORA</h2>
+    <input id="key" type="password" placeholder="รหัสหลังร้าน">
+    <button class="p" id="go">เข้าสู่ระบบ</button>
+    <p class="muted" id="lm"></p>
+  </div>
+</div>
+<div id="app" hidden>
+  <div class="top"><div class="brand">AURORA <span>หลังร้าน</span></div><div class="tabs" id="tabs"></div></div>
+  <main id="view"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
 <script>
-let D,pw;const $=i=>document.getElementById(i),x=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function run(fn,ok,...a){google.script.run.withSuccessHandler(ok).withFailureHandler(e=>alert(e.message))[fn](...a)}
-function load(){pw=$('pw').value;run('adminData',d=>{D=d;$('login').hidden=true;draw()},pw)}
-function inp(id,v,l){return `<label>${l}<input id="${id}" value="${x(v)}"></label>`}
-function draw(){
-$('main').innerHTML='<h3>ออเดอร์</h3>'+D.orders.map((o,i)=>`<div class="c"><b>${x(o[0])}</b> ${x(o[1])}<br>${x(o[2])} ${x(o[3])} บาท<br>${x(o[4])} โทร ${x(o[11])}<br>${x(o[5])} ม.${x(o[6])} ต.${x(o[7])} อ.${x(o[8])} จ.${x(o[9])} ${x(o[10])}<br><a href="${x(o[12])}" target="_blank">ดูสลิป</a><select id="s${i}">${['รอตรวจสลิป','ชำระแล้ว','จัดส่งแล้ว','ยกเลิก'].map(s=>`<option ${s===o[13]?'selected':''}>${s}</option>`).join('')}</select>${inp('t'+i,o[14],'เลขพัสดุ')}<button onclick="order(${i})">บันทึก</button></div>`).join('')
-+'<h3>สินค้า</h3>'+D.products.concat({name:'',info:'',price:'',img:'',on:true}).map((p,i)=>`<div class="c">${p.id?'':'<b>เพิ่มสินค้าใหม่</b>'}${p.img?`<img src="${x(p.img)}">`:''}${inp('n'+i,p.name,'ชื่อ')}${inp('d'+i,p.info,'รายละเอียด')}${inp('p'+i,p.price,'ราคา')}<label>รูป<input id="f${i}" type="file" accept="image/*"></label><label><select id="o${i}"><option value="1">พร้อมขาย</option><option value="" ${p.on?'':'selected'}>ซ่อน/ขายแล้ว</option></select></label><button onclick="product(${i})">บันทึก</button></div>`).join('')
-+`<h3>บัญชีรับเงิน</h3><div class="c">${inp('bank',D.pay.bank,'ธนาคาร')}${inp('acc',D.pay.acc,'เลขบัญชี')}${inp('own',D.pay.owner,'ชื่อบัญชี')}<label>รูป QR พร้อมเพย์<input id="qr" type="file" accept="image/*"></label><button onclick="pay()">บันทึก</button></div>`}
-function done(){alert('บันทึกแล้ว');run('adminData',d=>{D=d;draw()},pw)}
-function shrink(file,max,old,cb){if(!file)return cb(old);const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);let q=.85,u=c.toDataURL('image/jpeg',q);while(u.length>49000&&q>.2)u=c.toDataURL('image/jpeg',q-=.1);u.length>49000?alert('รูปใหญ่เกินไป'):cb(u)};im.src=URL.createObjectURL(file)}
-function order(i){run('setOrder',done,pw,D.orders[i][0],$('s'+i).value,$('t'+i).value)}
-function product(i){const p=D.products[i]||{};shrink($('f'+i).files[0],500,p.img,img=>run('saveProduct',done,pw,{id:p.id,name:$('n'+i).value,info:$('d'+i).value,price:$('p'+i).value,img,on:$('o'+i).value}))}
-function pay(){shrink($('qr').files[0],500,D.pay.qr,qr=>run('savePay',done,pw,{bank:$('bank').value,acc:$('acc').value,owner:$('own').value,qr}))}
-</script></body></html>
+const $ = id => document.getElementById(id);
+const x = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B = v => '฿' + Number(v || 0).toLocaleString('th-TH');
+const STATUS = ['รอตรวจสลิป', 'ชำระแล้ว', 'จัดส่งแล้ว', 'ยกเลิก'];
+const TABS = {dash: 'ภาพรวม', orders: 'ออเดอร์', products: 'สินค้า', reviews: 'รีวิว', settings: 'ตั้งค่า'};
+let K = '', DATA = null, TAB = 'dash', FILTER = {st: '', q: ''};
+
+const call = (fn, ...a) => new Promise((ok, no) =>
+  google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error(e.message)))[fn](...a));
+
+function toast(m) {
+  const t = $('toast'); t.textContent = m; t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2600);
+}
+function resize(file, max) {
+  return new Promise((ok, no) => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(im, 0, 0, c.width, c.height);
+      ok(c.toDataURL('image/jpeg', .85));
+    };
+    im.onerror = () => no(new Error('เปิดรูปไม่ได้ กรุณาเลือกไฟล์ใหม่'));
+    im.src = URL.createObjectURL(file);
+  });
+}
+const pillOf = s => s === 'ชำระแล้ว' ? 'g' : s === 'จัดส่งแล้ว' ? 'b' : s === 'ยกเลิก' ? 'c' : 'w';
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); };
+const pname = id => { const p = DATA.products.find(q => q.id === id); return p ? p.name : ''; };
+
+async function login() {
+  K = $('key').value.trim();
+  $('lm').textContent = 'กำลังตรวจสอบ…';
+  try {
+    DATA = await call('adminData', K);
+    $('lock').hidden = true; $('app').hidden = false;
+    draw();
+  } catch (e) { $('lm').textContent = e.message; }
+}
+$('go').onclick = login;
+$('key').onkeydown = e => { if (e.key === 'Enter') login(); };
+
+async function refresh() { DATA = await call('adminData', K); draw(); }
+
+function draw() {
+  $('tabs').innerHTML = Object.entries(TABS).map(([k, v]) =>
+    `<button data-act="tab" data-i="${k}" class="${k === TAB ? 'on' : ''}">${v}</button>`).join('');
+  const views = {dash, orders, products, reviews, settings};
+  $('view').innerHTML = views[TAB]();
+}
+
+// ----- ภาพรวม -----
+function dash() {
+  const o = DATA.orders, today = todayStr();
+  const paid = o.filter(r => r.status === 'ชำระแล้ว' || r.status === 'จัดส่งแล้ว');
+  const sum = paid.reduce((s, r) => s + r.price, 0);
+  const kp = [
+    ['ออเดอร์วันนี้', o.filter(r => r.time.startsWith(today)).length],
+    ['รอตรวจสลิป', o.filter(r => r.status === 'รอตรวจสลิป').length],
+    ['ยอดที่ยืนยันแล้ว', B(sum)],
+    ['สินค้าเปิดขาย', DATA.products.filter(p => p.on).length]
+  ];
+  return `<h2>ภาพรวม</h2>
+  <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+  <h3>ออเดอร์ล่าสุด</h3>
+  ${o.slice(0, 5).map(r => `<div class="card row"><span><b>${x(r.no)}</b> ${x(r.item)} · ${x(r.name)}</span><span class="pill ${pillOf(r.status)}">${x(r.status)}</span></div>`).join('') || '<p class="muted">ยังไม่มีออเดอร์</p>'}`;
+}
+
+// ----- ออเดอร์ -----
+function orders() {
+  return `<h2>ออเดอร์</h2>
+  <div class="toolbar">
+    <select data-filter="st"><option value="">ทุกสถานะ</option>${STATUS.map(s => `<option ${FILTER.st === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+    <input data-filter="q" placeholder="ค้นหาเลขออเดอร์ ชื่อ หรือเบอร์โทร" value="${x(FILTER.q)}">
+  </div>
+  <div id="olist">${orderList()}</div>`;
+}
+function orderList() {
+  const q = FILTER.q.trim();
+  const rows = DATA.orders.map((r, i) => ({r, i})).filter(({r}) =>
+    (!FILTER.st || r.status === FILTER.st) &&
+    (!q || [r.no, r.name, r.phone].some(v => String(v).includes(q))));
+  return rows.map(({r, i}) => `<div class="card">
+    <div class="row"><b>${x(r.no)}</b><span class="muted">${x(r.time)}</span><span class="pill ${pillOf(r.status)}">${x(r.status)}</span></div>
+    <div style="margin:6px 0">${x(r.item)} · <b>${B(r.price)}</b></div>
+    <div>${x(r.name)} · โทร ${x(r.phone)}</div>
+    <div class="muted">${x(r.addr)}</div>
+    <p>${r.slip ? <a href="${x(r.slip)}" target="_blank" rel="noopener" style="color:var(--pl)">ดูสลิป</a> : '<span class="muted">ไม่มีสลิป</span>'}</p>
+    <div class="grid2">
+      <label>สถานะ<select id="os${i}">${STATUS.map(s => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+      <label>เลขพัสดุ<input id="ot${i}" value="${x(r.track)}"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="tabs">
+        ${r.status !== 'ชำระแล้ว' ? <button data-act="quick" data-i="${i}" data-to="ชำระแล้ว">ยืนยันชำระ</button> : ''}
+        ${r.status !== 'จัดส่งแล้ว' ? <button data-act="quick" data-i="${i}" data-to="จัดส่งแล้ว">ส่งแล้ว</button> : ''}
+      </div>
+      <button class="p" data-act="orderSave" data-i="${i}">บันทึก</button>
+    </div>
+  </div>`).join('') || '<p class="muted">ไม่พบออเดอร์</p>';
+}
+
+// ----- สินค้า -----
+function products() {
+  return `<h2>สินค้า</h2>
+  <p class="muted">เพิ่มรูปได้หลายรูป รูปแรกจะเป็นรูปหน้าปก ใช้ ← → เรียงลำดับ ปิดขายแล้วลูกค้าจะไม่เห็นสินค้านั้น</p>
+  ${DATA.products.map((p, i) => prodCard(p, i)).join('')}
+  <h3>เพิ่มสินค้าใหม่</h3>
+  ${prodCard({id: null, name: '', info: '', price: '', images: [], on: true, order: DATA.products.length + 1}, 'new')}`;
+}
+function prodCard(p, i) {
+  return `<div class="card">
+    <div class="row">
+      <b>${p.id ? '#' + p.id + ' ' + x(p.name) : 'สินค้าใหม่'}</b>
+      <label style="display:flex;gap:6px;align-items:center;color:#fff"><input type="checkbox" id="po${i}" ${p.on ? 'checked' : ''} style="width:auto"> เปิดขาย</label>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <label>ชื่อรุ่น<input id="pn${i}" value="${x(p.name)}"></label>
+      <label>ความจุ/สี<input id="pi${i}" value="${x(p.info)}"></label>
+      <label>ราคา (บาท)<input id="pp${i}" type="number" value="${x(p.price)}"></label>
+      <label>ลำดับแสดง<input id="pq${i}" type="number" value="${x(p.order)}"></label>
+    </div>
+    <div class="imgs">${(p.images || []).map((u, k) => `<div class="im">
+      <img src="${x(u)}" alt="">
+      <div class="ctl">
