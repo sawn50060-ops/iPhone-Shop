@@ -1,192 +1,296 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{--bg:#0b0912;--card:#16121f;--line:#2d2446;--p:#8a16ee;--pl:#c57bff;--m:#a9a1bd;--ok:#06c755;--warn:#ffb020;--bad:#ff4d6d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font:14px/1.5 'Sarabun','Noto Sans Thai',system-ui,sans-serif}
-[hidden]{display:none!important}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;color:#fff;background:#221b33;border:1px solid var(--line);border-radius:8px;padding:7px 12px}
-button.p{background:linear-gradient(90deg,#5b0db8,var(--p));border-color:var(--pl)}
-button.dg{border-color:var(--bad);color:#ffb3c0}
-button:disabled{opacity:.5}
-input,select,textarea{width:100%;padding:8px 10px;background:#0d0a15;color:#fff;border:1px solid var(--line);border-radius:8px}
-label{display:grid;gap:4px;color:var(--m);font-size:13px}
-h2{margin:0 0 14px;font-size:20px}
-h3{font-size:16px;margin:18px 0 10px}
-.lock{min-height:100vh;display:grid;place-items:center}
-.lock .box{width:min(340px,90vw);display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-.brand{font-weight:800;font-size:17px}.brand span{color:var(--pl)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button.on{background:var(--p);border-color:var(--pl)}
-main{padding:18px;max-width:1100px;margin:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.kpi b{display:block;font-size:24px;color:var(--pl)}
-.kpi small,.muted{color:var(--m)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pill{font-size:12px;padding:2px 9px;border-radius:99px;background:#33284d}
-.pill.w{background:#4a3a10;color:var(--warn)}
-.pill.g{background:#0f3d24;color:var(--ok)}
-.pill.c{background:#4a1520;color:var(--bad)}
-.pill.b{background:#1d3560;color:#9cc4ff}
-.imgs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.im{width:96px}
-.im img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.im .ctl{display:flex;gap:4px;justify-content:center;margin-top:4px}
-.im .ctl button{padding:2px 7px;font-size:12px}
-.toolbar{display:grid;grid-template-columns:200px 1fr;gap:8px;margin-bottom:12px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2140;border:1px solid var(--pl);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw}
-@media(max-width:700px){.grid2,.toolbar{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <title>หลังร้าน AURORA</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --danger: #ef4444; --success: #10b981; --border: #e2e8f0; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 60px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .header { background: #0f172a; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .header h1 { margin: 0; font-size: 18px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .tab { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; white-space: nowrap; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .btn { padding: 8px 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; margin-top: 4px; margin-bottom: 12px; }
+    label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .prod-item { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .prod-info { display: flex; gap: 12px; align-items: center; flex: 1; min-width: 240px; }
+    .prod-img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: #f1f5f9; border: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; background: #e0e7ff; color: #1d4ed8; font-weight: 600; }
+    .badge-off { background: #fee2e2; color: #b91c1c; }
+    .img-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .img-thumb { position: relative; width: 72px; height: 72px; }
+    .img-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .img-del { position: absolute; top: -6px; right: -6px; background: var(--danger); color: #fff; border: none; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; }
+    #loginBox { max-width: 400px; margin: 80px auto; text-align: center; }
+    .hidden { display: none !important; }
+    .row-flex { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row-flex > div { flex: 1; min-width: 140px; }
+  </style>
 </head>
 <body>
-<div id="lock" class="lock">
-  <div class="box">
-    <h2>หลังร้าน AURORA</h2>
-    <input id="key" type="password" placeholder="รหัสหลังร้าน">
-    <button class="p" id="go">เข้าสู่ระบบ</button>
-    <p class="muted" id="lm"></p>
-  </div>
+
+<div id="loginBox" class="card">
+  <h2>🔐 เข้าสู่ระบบหลังร้าน AURORA</h2>
+  <input type="text" id="adminKey" class="input" placeholder="วางรหัสหลังร้าน...">
+  <button id="btnLogin" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="login()">เข้าสู่ระบบ</button>
+  <div id="loginMsg" style="color:var(--danger); font-size:13px; margin-top:10px;"></div>
 </div>
-<div id="app" hidden>
-  <div class="top"><div class="brand">AURORA <span>หลังร้าน</span></div><div class="tabs" id="tabs"></div></div>
-  <main id="view"></main>
-</div>
-<div class="toast" id="toast" hidden></div>
-<script>
-const $ = id => document.getElementById(id);
-const x = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const B = v => '฿' + Number(v || 0).toLocaleString('th-TH');
-const STATUS = ['รอตรวจสลิป', 'ชำระแล้ว', 'จัดส่งแล้ว', 'ยกเลิก'];
-const TABS = {dash: 'ภาพรวม', orders: 'ออเดอร์', products: 'สินค้า', reviews: 'รีวิว', settings: 'ตั้งค่า'};
-let K = '', DATA = null, TAB = 'dash', FILTER = {st: '', q: ''};
 
-const call = (fn, ...a) => new Promise((ok, no) =>
-  google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error(e.message)))[fn](...a));
-
-function toast(m) {
-  const t = $('toast'); t.textContent = m; t.hidden = false;
-  clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2600);
-}
-function resize(file, max) {
-  return new Promise((ok, no) => {
-    const im = new Image();
-    im.onload = () => {
-      const k = Math.min(1, max / Math.max(im.width, im.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(im, 0, 0, c.width, c.height);
-      ok(c.toDataURL('image/jpeg', .85));
-    };
-    im.onerror = () => no(new Error('เปิดรูปไม่ได้ กรุณาเลือกไฟล์ใหม่'));
-    im.src = URL.createObjectURL(file);
-  });
-}
-const pillOf = s => s === 'ชำระแล้ว' ? 'g' : s === 'จัดส่งแล้ว' ? 'b' : s === 'ยกเลิก' ? 'c' : 'w';
-const pad = n => String(n).padStart(2, '0');
-const todayStr = () => { const d = new Date(); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); };
-const pname = id => { const p = DATA.products.find(q => q.id === id); return p ? p.name : ''; };
-
-async function login() {
-  K = $('key').value.trim();
-  $('lm').textContent = 'กำลังตรวจสอบ…';
-  try {
-    DATA = await call('adminData', K);
-    $('lock').hidden = true; $('app').hidden = false;
-    draw();
-  } catch (e) { $('lm').textContent = e.message; }
-}
-$('go').onclick = login;
-$('key').onkeydown = e => { if (e.key === 'Enter') login(); };
-
-async function refresh() { DATA = await call('adminData', K); draw(); }
-
-function draw() {
-  $('tabs').innerHTML = Object.entries(TABS).map(([k, v]) =>
-    `<button data-act="tab" data-i="${k}" class="${k === TAB ? 'on' : ''}">${v}</button>`).join('');
-  const views = {dash, orders, products, reviews, settings};
-  $('view').innerHTML = views[TAB]();
-}
-
-// ----- ภาพรวม -----
-function dash() {
-  const o = DATA.orders, today = todayStr();
-  const paid = o.filter(r => r.status === 'ชำระแล้ว' || r.status === 'จัดส่งแล้ว');
-  const sum = paid.reduce((s, r) => s + r.price, 0);
-  const kp = [
-    ['ออเดอร์วันนี้', o.filter(r => r.time.startsWith(today)).length],
-    ['รอตรวจสลิป', o.filter(r => r.status === 'รอตรวจสลิป').length],
-    ['ยอดที่ยืนยันแล้ว', B(sum)],
-    ['สินค้าเปิดขาย', DATA.products.filter(p => p.on).length]
-  ];
-  return `<h2>ภาพรวม</h2>
-  <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-  <h3>ออเดอร์ล่าสุด</h3>
-  ${o.slice(0, 5).map(r => `<div class="card row"><span><b>${x(r.no)}</b> ${x(r.item)} · ${x(r.name)}</span><span class="pill ${pillOf(r.status)}">${x(r.status)}</span></div>`).join('') || '<p class="muted">ยังไม่มีออเดอร์</p>'}`;
-}
-
-// ----- ออเดอร์ -----
-function orders() {
-  return `<h2>ออเดอร์</h2>
-  <div class="toolbar">
-    <select data-filter="st"><option value="">ทุกสถานะ</option>${STATUS.map(s => `<option ${FILTER.st === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
-    <input data-filter="q" placeholder="ค้นหาเลขออเดอร์ ชื่อ หรือเบอร์โทร" value="${x(FILTER.q)}">
+<div id="mainApp" class="hidden">
+  <div class="header">
+    <h1>⚙️ หลังร้าน AURORA</h1>
+    <button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="logout()">ออกจากระบบ</button>
   </div>
-  <div id="olist">${orderList()}</div>`;
-}
-function orderList() {
-  const q = FILTER.q.trim();
-  const rows = DATA.orders.map((r, i) => ({r, i})).filter(({r}) =>
-    (!FILTER.st || r.status === FILTER.st) &&
-    (!q || [r.no, r.name, r.phone].some(v => String(v).includes(q))));
-  return rows.map(({r, i}) => `<div class="card">
-    <div class="row"><b>${x(r.no)}</b><span class="muted">${x(r.time)}</span><span class="pill ${pillOf(r.status)}">${x(r.status)}</span></div>
-    <div style="margin:6px 0">${x(r.item)} · <b>${B(r.price)}</b></div>
-    <div>${x(r.name)} · โทร ${x(r.phone)}</div>
-    <div class="muted">${x(r.addr)}</div>
-    <p>${r.slip ? <a href="${x(r.slip)}" target="_blank" rel="noopener" style="color:var(--pl)">ดูสลิป</a> : '<span class="muted">ไม่มีสลิป</span>'}</p>
-    <div class="grid2">
-      <label>สถานะ<select id="os${i}">${STATUS.map(s => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-      <label>เลขพัสดุ<input id="ot${i}" value="${x(r.track)}"></label>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('orders', this)">📦 ออเดอร์ (<span id="ordCount">0</span>)</button>
+      <button class="tab" onclick="switchTab('products', this)">📱 จัดการสินค้า (<span id="prodCount">0</span>)</button>
+      <button class="tab" onclick="switchTab('reviews', this)">⭐ รีวิว (<span id="revCount">0</span>)</button>
+      <button class="tab" onclick="switchTab('settings', this)">🏪 ตั้งค่าร้าน</button>
     </div>
-    <div class="row" style="margin-top:8px">
-      <div class="tabs">
-        ${r.status !== 'ชำระแล้ว' ? <button data-act="quick" data-i="${i}" data-to="ชำระแล้ว">ยืนยันชำระ</button> : ''}
-        ${r.status !== 'จัดส่งแล้ว' ? <button data-act="quick" data-i="${i}" data-to="จัดส่งแล้ว">ส่งแล้ว</button> : ''}
+
+    <div id="tab-orders"><div id="orderList">กำลังโหลด...</div></div>
+
+    <div id="tab-products" class="hidden">
+      <div class="row-flex" style="align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <button class="btn btn-primary" onclick="openProdForm()">+ เพิ่มสินค้าใหม่</button>
+        <div style="max-width:220px; width:100%;">
+          <select id="filterCat" class="input" style="margin:0;" onchange="renderProducts()">
+            <option value="ALL">หมวดหมู่: ทั้งหมด</option>
+          </select>
+        </div>
       </div>
-      <button class="p" data-act="orderSave" data-i="${i}">บันทึก</button>
-    </div>
-  </div>`).join('') || '<p class="muted">ไม่พบออเดอร์</p>';
-}
 
-// ----- สินค้า -----
-function products() {
-  return `<h2>สินค้า</h2>
-  <p class="muted">เพิ่มรูปได้หลายรูป รูปแรกจะเป็นรูปหน้าปก ใช้ ← → เรียงลำดับ ปิดขายแล้วลูกค้าจะไม่เห็นสินค้านั้น</p>
-  ${DATA.products.map((p, i) => prodCard(p, i)).join('')}
-  <h3>เพิ่มสินค้าใหม่</h3>
-  ${prodCard({id: null, name: '', info: '', price: '', images: [], on: true, order: DATA.products.length + 1}, 'new')}`;
-}
-function prodCard(p, i) {
-  return `<div class="card">
-    <div class="row">
-      <b>${p.id ? '#' + p.id + ' ' + x(p.name) : 'สินค้าใหม่'}</b>
-      <label style="display:flex;gap:6px;align-items:center;color:#fff"><input type="checkbox" id="po${i}" ${p.on ? 'checked' : ''} style="width:auto"> เปิดขาย</label>
+      <div id="prodFormCard" class="card hidden" style="border:2px solid var(--primary);">
+        <h3 id="formTitle" style="margin-top:0;">เพิ่มสินค้าใหม่</h3>
+        <input type="hidden" id="pId">
+        <div class="row-flex">
+          <div><label>หมวดหมู่สินค้า *</label><select id="pCat" class="input"></select></div>
+          <div><label>ลำดับการแสดง</label><input type="number" id="pOrder" class="input" placeholder="1"></div>
+        </div>
+        <label>ชื่อรุ่น / ชื่อสินค้า *</label>
+        <input type="text" id="pName" class="input" placeholder="เช่น iPhone 16 Pro, หัวชาร์จ 20W, เคสคอม RGB">
+        <div class="row-flex">
+          <div><label>สเปก / ความจุ / สี</label><input type="text" id="pInfo" class="input" placeholder="เช่น 256GB สีไทเทเนียม"></div>
+          <div><label>ราคา (บาท) *</label><input type="number" id="pPrice" class="input" placeholder="29900"></div>
+        </div>
+        <label>รูปภาพสินค้า (สูงสุด 12 รูป)</label>
+        <input type="file" id="pFile" accept="image/*" multiple class="input" onchange="handleImgUpload(this)">
+        <div id="imgPreview" class="img-grid"></div>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:14px; color:var(--text);">
+          <input type="checkbox" id="pOn" checked style="width:18px; height:18px;"> เปิดขายสินค้านี้ที่หน้าร้าน
+        </label>
+        <div class="row-flex">
+          <button class="btn btn-success" id="btnSaveProd" onclick="submitProduct()">💾 บันทึกสินค้า</button>
+          <button class="btn btn-outline" onclick="closeProdForm()">ยกเลิก</button>
+        </div>
+      </div>
+
+      <div id="productList"></div>
     </div>
-    <div class="grid2" style="margin-top:8px">
-      <label>ชื่อรุ่น<input id="pn${i}" value="${x(p.name)}"></label>
-      <label>ความจุ/สี<input id="pi${i}" value="${x(p.info)}"></label>
-      <label>ราคา (บาท)<input id="pp${i}" type="number" value="${x(p.price)}"></label>
-      <label>ลำดับแสดง<input id="pq${i}" type="number" value="${x(p.order)}"></label>
+
+    <div id="tab-reviews" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">+ เพิ่มรีวิวลูกค้า</h3>
+        <div class="row-flex">
+          <div><label>ชื่อผู้รีวิว</label><input type="text" id="rName" class="input" placeholder="เช่น คุณนัท"></div>
+          <div><label>สินค้าที่ซื้อ</label><select id="rProd" class="input"></select></div>
+          <div><label>คะแนนดาว</label><select id="rStars" class="input"><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option></select></div>
+        </div>
+        <label>ข้อความรีวิว</label>
+        <textarea id="rText" rows="2" class="input" placeholder="เช่น ส่งไวมาก เครื่องสวยตรงปกครับ"></textarea>
+        <button class="btn btn-primary" onclick="submitReview()">💾 บันทึกรีวิว</button>
+      </div>
+      <div id="reviewList"></div>
     </div>
-    <div class="imgs">${(p.images || []).map((u, k) => `<div class="im">
-      <img src="${x(u)}" alt="">
-      <div class="ctl">
+
+    <div id="tab-settings" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">🏪 ข้อมูลร้านและบัญชีรับโอนเงิน</h3>
+        <label>ชื่อร้านค้า</label><input type="text" id="st-shopName" class="input">
+        <label>ลิงก์ LINE ติดต่อร้าน</label><input type="text" id="st-line" class="input">
+        <label>ธนาคาร</label><input type="text" id="st-bank" class="input">
+        <label>เลขที่บัญชี</label><input type="text" id="st-acc" class="input">
+        <label>ชื่อบัญชี</label><input type="text" id="st-owner" class="input">
+        <label>อัปโหลดรูป QR Code รับเงิน</label>
+        <input type="file" accept="image/*" class="input" onchange="uploadQr(this)">
+        <input type="text" id="st-qr" class="input" placeholder="URL รูป QR Code">
+        <button class="btn btn-success" onclick="submitSettings()">💾 บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var KEY = localStorage.getItem('aurora_key') || '';
+  var STATE = { orders: new Array(), products: new Array(), reviews: new Array(), settings: {}, categories: ['iPhone', 'iPad', 'MacBook & โน้ตบุ๊ก', 'อุปกรณ์เสริม', 'คอมพิวเตอร์เซ็ต', 'ชิ้นส่วนคอม & เคส'] };
+  var CURRENT_IMGS = new Array();
+
+  if (KEY) { document.getElementById('adminKey').value = KEY; login(); }
+
+  function login() {
+    var k = document.getElementById('adminKey').value.trim();
+    var msg = document.getElementById('loginMsg');
+    var btn = document.getElementById('btnLogin');
+    if (!k) { msg.textContent = 'กรุณากรอกรหัสหลังร้าน'; return; }
+    btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ...'; msg.textContent = '';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
+        KEY = k; localStorage.setItem('aurora_key', k); STATE = res;
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        initCategories(); renderAll();
+      })
+      .withFailureHandler(function(err) {
+        btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
+        localStorage.removeItem('aurora_key');
+        msg.textContent = '❌ ' + err.message;
+      })
+      .adminData(k);
+  }
+
+  function logout() { localStorage.removeItem('aurora_key'); location.reload(); }
+
+  function switchTab(name, el) {
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    el.classList.add('active');
+    ['orders', 'products', 'reviews', 'settings'].forEach(function(t) {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+    });
+  }
+
+  function initCategories() {
+    var cats = STATE.categories || ['iPhone', 'iPad', 'MacBook & โน้ตบุ๊ก', 'อุปกรณ์เสริม', 'คอมพิวเตอร์เซ็ต', 'ชิ้นส่วนคอม & เคส'];
+    var pCat = document.getElementById('pCat'), fCat = document.getElementById('filterCat');
+    pCat.innerHTML = ''; fCat.innerHTML = '<option value="ALL">หมวดหมู่: ทั้งหมด</option>';
+    cats.forEach(function(c) {
+      var o1 = document.createElement('option'); o1.value = c; o1.textContent = c; pCat.appendChild(o1);
+      var o2 = document.createElement('option'); o2.value = c; o2.textContent = c; fCat.appendChild(o2);
+    });
+  }
+
+  function renderAll() {
+    document.getElementById('ordCount').textContent = STATE.orders.length;
+    document.getElementById('prodCount').textContent = STATE.products.length;
+    document.getElementById('revCount').textContent = STATE.reviews.length;
+    renderOrders(); renderProducts(); renderReviews(); renderSettings();
+  }
+
+  function renderOrders() {
+    var box = document.getElementById('orderList'); box.innerHTML = '';
+    if (!STATE.orders.length) { box.innerHTML = '<div class="card">ยังไม่มีออเดอร์</div>'; return; }
+    STATE.orders.forEach(function(o) {
+      var card = document.createElement('div'); card.className = 'card';
+      var opts = ['รอตรวจสลิป', 'ชำระแล้ว', 'จัดส่งแล้ว', 'ยกเลิก'].map(function(s) {
+        return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + s + '</option>';
+      }).join('');
+      card.innerHTML = '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong>#' + o.no + ' • ' + o.item + '</strong><span style="color:var(--primary);font-weight:700;">฿' + Number(o.price).toLocaleString() + '</span></div>' +
+        '<div style="font-size:13px;color:var(--muted);margin:6px 0;">🕒 ' + o.time + ' | 👤 ' + o.name + ' (' + o.phone + ')<br>📍 ' + o.addr + '</div>' +
+        '<div class="row-flex" style="align-items:center;margin-top:10px;"><a href="' + o.slip + '" target="_blank" class="btn btn-outline" style="text-decoration:none;">🧾 ดูสลิป</a><select id="st-' + o.row + '" class="input" style="margin:0;max-width:150px;">' + opts + '</select><input type="text" id="tr-' + o.row + '" class="input" style="margin:0;max-width:180px;" placeholder="เลขพัสดุ" value="' + (o.track || '') + '"><button class="btn btn-primary" onclick="updateOrder(' + o.row + ')">บันทึก</button></div>';
+      box.appendChild(card);
+    });
+  }
+
+  function updateOrder(row) {
+    google.script.run
+      .withSuccessHandler(function() { alert('อัปเดตออเดอร์เรียบร้อย'); })
+      .withFailureHandler(function(e) { alert(e.message); })
+      .setOrder(KEY, row, document.getElementById('st-' + row).value, document.getElementById('tr-' + row).value);
+  }
+
+  function renderProducts() {
+    var filter = document.getElementById('filterCat').value;
+    var list = filter === 'ALL' ? STATE.products : STATE.products.filter(function(p) { return p.category === filter; });
+    var box = document.getElementById('productList'); box.innerHTML = '';
+    if (!list.length) { box.innerHTML = '<div class="card">ไม่มีสินค้าในหมวดหมู่นี้</div>'; return; }
+
+    list.forEach(function(p) {
+      var card = document.createElement('div'); card.className = 'card prod-item';
+      var info = document.createElement('div'); info.className = 'prod-info';
+      var img = document.createElement('img'); img.className = 'prod-img';
+      img.src = (p.images && p.images.length) ? p.images.at(0) : 'https://placehold.co';
+      var meta = document.createElement('div');
+      meta.innerHTML = '<span class="badge">' + (p.category || 'iPhone') + '</span>' + (!p.on ? ' <span class="badge badge-off">ปิดขาย</span>' : '') +
+        '<div style="font-weight:700;margin-top:4px;">' + p.name + ' <span style="font-weight:400;color:var(--muted);">' + p.info + '</span></div>' +
+        '<div style="color:var(--primary);font-weight:700;">฿' + Number(p.price).toLocaleString() + '</div>';
+      info.appendChild(img); info.appendChild(meta);
+
+      var btns = document.createElement('div'); btns.style.display = 'flex'; btns.style.gap = '8px';
+      var editBtn = document.createElement('button'); editBtn.className = 'btn btn-outline'; editBtn.textContent = '✏️ แก้ไข';
+      editBtn.onclick = function() { editProd(p.id); };
+      var delBtn = document.createElement('button'); delBtn.className = 'btn btn-danger'; delBtn.textContent = '🗑️ ลบสินค้า';
+      delBtn.onclick = function() { removeProd(p.id, p.name); };
+      btns.appendChild(editBtn); btns.appendChild(delBtn);
+
+      card.appendChild(info); card.appendChild(btns); box.appendChild(card);
+    });
+  }
+
+  function openProdForm() {
+    document.getElementById('formTitle').textContent = '+ เพิ่มสินค้าใหม่';
+    document.getElementById('pId').value = ''; document.getElementById('pName').value = '';
+    document.getElementById('pInfo').value = ''; document.getElementById('pPrice').value = '';
+    document.getElementById('pOrder').value = STATE.products.length + 1; document.getElementById('pOn').checked = true;
+    CURRENT_IMGS = new Array(); renderImgPreview();
+    document.getElementById('prodFormCard').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeProdForm() { document.getElementById('prodFormCard').classList.add('hidden'); }
+
+  function editProd(id) {
+    var p = STATE.products.find(function(x) { return x.id === id; }); if (!p) return;
+    document.getElementById('formTitle').textContent = '✏️ แก้ไขสินค้า: ' + p.name;
+    document.getElementById('pId').value = p.id; document.getElementById('pCat').value = p.category || 'iPhone';
+    document.getElementById('pName').value = p.name; document.getElementById('pInfo').value = p.info;
+    document.getElementById('pPrice').value = p.price; document.getElementById('pOrder').value = p.order;
+    document.getElementById('pOn').checked = p.on;
+    CURRENT_IMGS = (p.images || new Array()).slice(); renderImgPreview();
+    document.getElementById('prodFormCard').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderImgPreview() {
+    var box = document.getElementById('imgPreview'); box.innerHTML = '';
+    CURRENT_IMGS.forEach(function(url, idx) {
+      var wrap = document.createElement('div'); wrap.className = 'img-thumb';
+      var im = document.createElement('img'); im.src = url;
+      var del = document.createElement('button'); del.className = 'img-del'; del.textContent = '×';
+      del.onclick = function() { CURRENT_IMGS.splice(idx, 1); renderImgPreview(); };
+      wrap.appendChild(im); wrap.appendChild(del); box.appendChild(wrap);
+    });
+  }
+
+  function handleImgUpload(input) {
+    Array.from(input.files || new Array()).forEach(function(file) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas'), max = 1000, w = img.width, h = img.height;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          google.script.run.withSuccessHandler(function(url) { CURRENT_IMGS.push(url); renderImgPreview(); }).withFailureHandler(function(err) { alert(err.message); }).uploadImage(KEY, canvas.toDataURL('image/jpeg', 0.85), 'prod');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    input.value = '';
+  }
+
+  function submitProduct() {
+    var btn = document.getElementById('btnSaveProd'); btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+    var payload = {
+      id: document.getElementById('pId').value || null, category: document.getElementById('pCat').value,
+      name: document.getElementById('pName').value, info: document.getElementById('pInfo').value,
+      price: Number(document.getElementById('pPrice').value), order: Number(document.getElementById('pOrder').value) || 1,
