@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURORA Tech & Phone Select</title>
-  <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e1b4b; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
-  </style>
+  <title>กำลังเข้าสู่ร้าน AURORA...</title>
 </head>
-<body>
-  <iframe id="appFrame" allow="camera; microphone; clipboard-write"></iframe>
+<body style="background:#1e1b4b; color:#fff; font-family:sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;">
+  <div>กำลังเข้าสู่ร้าน AURORA Tech & Phone Select...</div>
   <script>
-    var base = "https://google.com";
-    var q = window.location.search || "";
-    document.getElementById("appFrame").src = base + q;
+    var url = "https://script.google.com/macros/s/AKfycbyc50rZACHDUBr9Jl0yDAI7w6YlK6k_0RRGp6CIJb6K5452nmp-hWxFUrOU4goa_GuY/exec";
+    var query = window.location.search || "";
+    window.location.replace(url + query);
   </script>
 </body>
 </html>
